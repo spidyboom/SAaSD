@@ -1,0 +1,65 @@
+<mxfile host="app.diagrams.net">
+<diagram name="TO-BE: Вывод скина" id="bpmn1">
+<mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" page="1" pageWidth="1654" pageHeight="1000">
+<root>
+<mxCell id="0"/><mxCell id="1" parent="0"/>
+
+<mxCell id="pool1" value="Пользователь (игрок)" style="swimlane;horizontal=0;startSize=30;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="1500" height="120" as="geometry"/></mxCell>
+<mxCell id="pool2" value="Платформа CS2-кейсов (система и сотрудники)" style="swimlane;horizontal=0;startSize=30;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="40" y="200" width="1500" height="560" as="geometry"/></mxCell>
+<mxCell id="l1" value="Backend (система)" style="swimlane;horizontal=0;startSize=30;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="70" y="200" width="1470" height="140" as="geometry"/></mxCell>
+<mxCell id="l2" value="Антифрод / KYC-AML (система)" style="swimlane;horizontal=0;startSize=30;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="70" y="340" width="1470" height="140" as="geometry"/></mxCell>
+<mxCell id="l3" value="Trade-бот Steam (система)" style="swimlane;horizontal=0;startSize=30;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="70" y="480" width="1470" height="140" as="geometry"/></mxCell>
+<mxCell id="l4" value="Специалист комплаенса (человек)" style="swimlane;horizontal=0;startSize=30;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="70" y="620" width="1470" height="140" as="geometry"/></mxCell>
+
+<mxCell id="S" value="Запрос на вывод скина" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#d5e8d4;strokeColor=#82b366;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="122" y="82" width="36" height="36" as="geometry"/></mxCell>
+<mxCell id="U1" value="Выбрать скин в инвентаре и нажать «Вывести»" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="180" y="70" width="120" height="60" as="geometry"/></mxCell>
+<mxCell id="U2" value="Принять трейд-оффер в Steam" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="980" y="70" width="120" height="60" as="geometry"/></mxCell>
+<mxCell id="E3" value="Скин получен" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=3;fillColor=#f8cecc;strokeColor=#b85450;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="1472" y="82" width="36" height="36" as="geometry"/></mxCell>
+
+<mxCell id="B1" value="Проверить баланс, лимиты, 18+, самоисключение, лимит сессии" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="330" y="240" width="120" height="60" as="geometry"/></mxCell>
+<mxCell id="G1" value="Проверки пройдены?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalLabelPosition=top;verticalAlign=bottom;" vertex="1" parent="1"><mxGeometry x="490" y="245" width="50" height="50" as="geometry"/></mxCell>
+<mxCell id="B2" value="Отклонить заявку, уведомить пользователя о причине" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="580" y="240" width="120" height="60" as="geometry"/></mxCell>
+<mxCell id="E1" value="Вывод отклонён" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=3;fillColor=#f8cecc;strokeColor=#b85450;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="760" y="252" width="36" height="36" as="geometry"/></mxCell>
+<mxCell id="B3" value="Зарезервировать скин, создать заявку на вывод" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="800" y="240" width="120" height="60" as="geometry"/></mxCell>
+<mxCell id="B4" value="Списать скин, записать транзакцию в журнал, уведомить пользователя" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="1340" y="240" width="120" height="60" as="geometry"/></mxCell>
+
+<mxCell id="A1" value="Скоринг: антифрод, KYC/AML, проверка происхождения скина и trade-hold" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="455" y="380" width="120" height="60" as="geometry"/></mxCell>
+<mxCell id="G2" value="Уровень риска" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalLabelPosition=top;verticalAlign=bottom;" vertex="1" parent="1"><mxGeometry x="650" y="385" width="50" height="50" as="geometry"/></mxCell>
+
+<mxCell id="T1" value="Сформировать и отправить трейд-оффер в Steam" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="980" y="520" width="120" height="60" as="geometry"/></mxCell>
+<mxCell id="G4" value="Событийный шлюз" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalLabelPosition=top;verticalAlign=bottom;" vertex="1" parent="1"><mxGeometry x="1150" y="525" width="50" height="50" as="geometry"/></mxCell>
+<mxCell id="M1" value="Оффер принят" style="ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="1242" y="502" width="36" height="36" as="geometry"/></mxCell>
+<mxCell id="TM" value="Таймер 15 мин" style="ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="1242" y="572" width="36" height="36" as="geometry"/></mxCell>
+<mxCell id="T3" value="Отменить оффер, вернуть скин в инвентарь" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="1340" y="560" width="120" height="60" as="geometry"/></mxCell>
+<mxCell id="E4" value="Вывод отменён по таймауту" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=3;fillColor=#f8cecc;strokeColor=#b85450;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="1482" y="572" width="36" height="36" as="geometry"/></mxCell>
+
+<mxCell id="C1" value="Ручная проверка заявки (источник скина, история аккаунта)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="615" y="660" width="120" height="60" as="geometry"/></mxCell>
+<mxCell id="G3" value="Одобрено?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalLabelPosition=top;verticalAlign=bottom;" vertex="1" parent="1"><mxGeometry x="790" y="665" width="50" height="50" as="geometry"/></mxCell>
+<mxCell id="E2" value="Отклонено, скин заблокирован, пользователь уведомлён" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeWidth=3;fillColor=#f8cecc;strokeColor=#b85450;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="797" y="722" width="36" height="36" as="geometry"/></mxCell>
+
+<mxCell id="e1" style="endArrow=block;html=1;" edge="1" parent="1" source="S" target="U1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="m1" value="заявка" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1" source="U1" target="B1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="240" y="270"/></Array></mxGeometry></mxCell>
+<mxCell id="e2" style="endArrow=block;html=1;" edge="1" parent="1" source="B1" target="G1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" value="нет" style="endArrow=block;html=1;" edge="1" parent="1" source="G1" target="B2"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" style="endArrow=block;html=1;" edge="1" parent="1" source="B2" target="E1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e5" value="да" style="endArrow=block;html=1;" edge="1" parent="1" source="G1" target="A1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="515" y="340"/></Array></mxGeometry></mxCell>
+<mxCell id="e6" style="endArrow=block;html=1;" edge="1" parent="1" source="A1" target="G2"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e7" value="низкий" style="endArrow=block;html=1;" edge="1" parent="1" source="G2" target="B3"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="860" y="410"/></Array></mxGeometry></mxCell>
+<mxCell id="e8" value="средний / высокий" style="endArrow=block;html=1;" edge="1" parent="1" source="G2" target="C1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="675" y="690"/></Array></mxGeometry></mxCell>
+<mxCell id="e9" style="endArrow=block;html=1;" edge="1" parent="1" source="C1" target="G3"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e10" value="да" style="endArrow=block;html=1;" edge="1" parent="1" source="G3" target="B3"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="880" y="690"/></Array></mxGeometry></mxCell>
+<mxCell id="e11" value="нет" style="endArrow=block;html=1;" edge="1" parent="1" source="G3" target="E2"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e12" style="endArrow=block;html=1;" edge="1" parent="1" source="B3" target="T1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="950" y="270"/><mxPoint x="950" y="550"/></Array></mxGeometry></mxCell>
+<mxCell id="m2" value="уведомление об оффере" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1" source="T1" target="U2"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1040" y="130"/></Array></mxGeometry></mxCell>
+<mxCell id="e13" style="endArrow=block;html=1;" edge="1" parent="1" source="T1" target="G4"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e14" style="endArrow=block;html=1;" edge="1" parent="1" source="G4" target="M1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1175" y="520"/></Array></mxGeometry></mxCell>
+<mxCell id="e15" style="endArrow=block;html=1;" edge="1" parent="1" source="G4" target="TM"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1175" y="590"/></Array></mxGeometry></mxCell>
+<mxCell id="m3" value="принятие оффера" style="endArrow=open;dashed=1;html=1;" edge="1" parent="1" source="U2" target="M1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1260" y="100"/></Array></mxGeometry></mxCell>
+<mxCell id="e16" style="endArrow=block;html=1;" edge="1" parent="1" source="M1" target="B4"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1400" y="520"/></Array></mxGeometry></mxCell>
+<mxCell id="e17" style="endArrow=block;html=1;" edge="1" parent="1" source="TM" target="T3"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e18" style="endArrow=block;html=1;" edge="1" parent="1" source="T3" target="E4"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e19" style="endArrow=block;html=1;" edge="1" parent="1" source="B4" target="E3"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1490" y="270"/></Array></mxGeometry></mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>

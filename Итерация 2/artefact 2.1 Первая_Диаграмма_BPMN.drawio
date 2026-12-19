@@ -1,11 +1,11 @@
 <mxfile host="app.diagrams.net">
   <diagram name="TO-BE: Вывод скина" id="bpmn1">
-    <mxGraphModel dx="1683" dy="957" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1000" math="0" shadow="0">
+    <mxGraphModel dx="1403" dy="797" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1000" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="5xv6fKOBkEfhhyvO4lhg-7" parent="1" style="swimlane;html=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=20;horizontalStack=0;" value="Клиент" vertex="1">
-          <mxGeometry height="240" width="1600" x="40" y="40" as="geometry">
+          <mxGeometry height="240" width="1610" x="40" y="40" as="geometry">
             <mxRectangle height="70" width="40" x="80" y="920" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
@@ -16,7 +16,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="5xv6fKOBkEfhhyvO4lhg-12" parent="5xv6fKOBkEfhhyvO4lhg-7" style="swimlane;html=1;startSize=20;horizontal=0;" value="Клиент Steam-а" vertex="1">
-          <mxGeometry height="120" width="1580" x="20" as="geometry" />
+          <mxGeometry height="120" width="1590" x="20" as="geometry" />
         </mxCell>
         <mxCell id="5xv6fKOBkEfhhyvO4lhg-158" parent="5xv6fKOBkEfhhyvO4lhg-12" style="rounded=0;whiteSpace=wrap;html=1;" value="Принять &lt;br&gt;trade-оффер" vertex="1">
           <mxGeometry height="60" width="120" x="950" y="30" as="geometry" />
@@ -28,7 +28,7 @@
           <mxGeometry height="10" width="110" x="1325" y="20" as="geometry" />
         </mxCell>
         <mxCell id="5xv6fKOBkEfhhyvO4lhg-23" parent="5xv6fKOBkEfhhyvO4lhg-7" style="swimlane;html=1;startSize=20;horizontal=0;" value="Наше Приложение" vertex="1">
-          <mxGeometry height="120" width="1580" x="20" y="120" as="geometry" />
+          <mxGeometry height="120" width="1590" x="20" y="120" as="geometry" />
         </mxCell>
         <mxCell id="5xv6fKOBkEfhhyvO4lhg-31" parent="5xv6fKOBkEfhhyvO4lhg-23" style="ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#ffffff;strokeColor=#000000;verticalLabelPosition=bottom;verticalAlign=top;labelPerimeter=1;" value="" vertex="1">
           <mxGeometry height="60" width="60" x="70" y="30" as="geometry" />

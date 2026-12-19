@@ -1,5 +1,5 @@
 <mxfile host="app.diagrams.net">
-  <diagram name="Use Case Diagram" id="usecase1">
+  <diagram name="Use Case Diagram" id="usecase1_fixed">
     <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" page="1" pageWidth="1654" pageHeight="1000">
       <root>
         <mxCell id="0"/>
@@ -57,76 +57,29 @@
         </mxCell>
 
         <!-- Associations (Player to Use Cases) -->
-        <mxCell id="assoc1" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_player" target="uc_deposit_skin">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
+        <mxCell id="assoc1" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_player" target="uc_deposit_skin"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="assoc2" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_player" target="uc_deposit_fiat"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="assoc3" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_player" target="uc_open_case"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="assoc4" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_player" target="uc_withdraw_skin"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="assoc5" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_player" target="uc_withdraw_fiat"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="assoc6" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_player" target="uc_upgrader"><mxGeometry relative="1" as="geometry"/></mxCell>
 
-        <mxCell id="assoc2" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_player" target="uc_deposit_fiat">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
+        <!-- INCLUDE relationships (Стрелка от Базового к Включаемому) -->
+        <mxCell id="inc1" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endSize=8;dashed=1;html=0;strokeColor=#000000;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;labelPosition=center;verticalLabelPosition=middle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="uc_deposit_skin" target="uc_auth"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="inc2" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endSize=8;dashed=1;html=0;strokeColor=#000000;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;labelPosition=center;verticalLabelPosition=middle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="uc_deposit_fiat" target="uc_auth"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="inc3" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endSize=8;dashed=1;html=0;strokeColor=#000000;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;labelPosition=center;verticalLabelPosition=middle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="uc_open_case" target="uc_auth"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="inc4" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endSize=8;dashed=1;html=0;strokeColor=#000000;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;labelPosition=center;verticalLabelPosition=middle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="uc_withdraw_skin" target="uc_auth"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="inc5" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endSize=8;dashed=1;html=0;strokeColor=#000000;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;labelPosition=center;verticalLabelPosition=middle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="uc_withdraw_fiat" target="uc_auth"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="inc6" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;endSize=8;dashed=1;html=0;strokeColor=#000000;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;labelPosition=center;verticalLabelPosition=middle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="uc_upgrader" target="uc_auth"><mxGeometry relative="1" as="geometry"/></mxCell>
 
-        <mxCell id="assoc3" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_player" target="uc_open_case">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="assoc4" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_player" target="uc_withdraw_skin">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="assoc5" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_player" target="uc_withdraw_fiat">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="assoc6" style="endArrow=none;html=1;strokeColor=#000000;" edge="1" parent="1" source="actor_player" target="uc_upgrader">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <!-- Include relationships -->
-        <mxCell id="include1" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="uc_deposit_skin" target="uc_auth">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="include2" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="uc_deposit_fiat" target="uc_auth">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="include3" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="uc_open_case" target="uc_auth">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="include4" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="uc_withdraw_skin" target="uc_auth">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="include5" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="uc_withdraw_fiat" target="uc_auth">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="include6" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="uc_upgrader" target="uc_auth">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <!-- Extend relationship -->
-        <mxCell id="extend1" value="&lt;&lt;extend&gt;&gt;&lt;br&gt;(высокий риск)" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="uc_withdraw_skin" target="uc_compliance">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
+        <!-- EXTEND relationship (Стрелка от Расширяющего к Базовому по стандарту UML) -->
+        <mxCell id="ext1" value="&lt;&lt;extend&gt;&gt;&lt;br&gt;(высокий риск)" style="endArrow=open;endSize=8;dashed=1;html=1;strokeColor=#000000;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;labelPosition=center;verticalLabelPosition=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="uc_compliance" target="uc_withdraw_skin"><mxGeometry relative="1" as="geometry"/></mxCell>
 
         <!-- External system associations -->
-        <mxCell id="ext_assoc1" value="Авторизация, трейды" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1" source="uc_auth" target="actor_steam">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="ext_assoc2" value="Трейд-офферы" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1" source="uc_withdraw_skin" target="actor_steam">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="ext_assoc3" value="Платежи" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1" source="uc_deposit_fiat" target="actor_payment">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
-
-        <mxCell id="ext_assoc4" value="Выплаты" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1" source="uc_withdraw_fiat" target="actor_payment">
-          <mxGeometry relative="1" as="geometry"/>
-        </mxCell>
+        <mxCell id="ext_assoc1" value="Авторизация, трейды" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1" source="uc_auth" target="actor_steam"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ext_assoc2" value="Трейд-офферы" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1" source="uc_withdraw_skin" target="actor_steam"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ext_assoc3" value="Платежи" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1" source="uc_deposit_fiat" target="actor_payment"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="ext_assoc4" value="Выплаты" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1" source="uc_withdraw_fiat" target="actor_payment"><mxGeometry relative="1" as="geometry"/></mxCell>
 
       </root>
     </mxGraphModel>

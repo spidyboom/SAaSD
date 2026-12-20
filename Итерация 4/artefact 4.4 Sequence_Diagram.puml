@@ -1,0 +1,227 @@
+@startuml
+title UC-01 — Пополнить баланс скином\nКазино-платформа со скинами Counter-Strike 2
+
+hide footbox
+autonumber
+
+skinparam shadowing false
+skinparam sequence {
+    ArrowColor #40566F
+    LifeLineBorderColor #8093A8
+    LifeLineBackgroundColor #F7F9FC
+    ParticipantBorderColor #40566F
+    ParticipantBackgroundColor #EAF0F6
+    ActorBorderColor #40566F
+    ActorBackgroundColor #F4F6F8
+    GroupBorderColor #8093A8
+    GroupBackgroundColor #F8FAFC
+    NoteBackgroundColor #FFF8DC
+    NoteBorderColor #C9A94A
+}
+
+actor "Игрок" as Player
+
+box "Клиентская часть" #EAF0F6
+participant "Web Frontend\nReact + TypeScript" as FE
+end box
+
+box "Входной слой" #EAF0F6
+participant "API Gateway\nSpring Cloud Gateway" as GW
+end box
+
+box "Skin & Trade Service" #EAF5F0
+participant "SkinTradeController" as Controller
+participant "DepositSkinUseCase" as UseCase
+participant "SteamTradeAdapter" as SteamAdapter
+participant "MarketDataAdapter" as MarketAdapter
+participant "MarketValuationService" as Valuation
+participant "TradeOfferCoordinator" as TradeCoordinator
+participant "SkinRepository" as Repository
+participant "TradeEventPublisher" as Outbox
+end box
+
+box "Внешние системы" #F8F0E8
+participant "Steam Platform\n(OpenID / Web API / Trade API)" as Steam
+participant "Поставщик\nрыночных данных" as Market
+end box
+
+box "Сервисы платформы" #F3EAF7
+participant "RiskClient" as RiskClient
+participant "Risk & Compliance\nService" as Risk
+actor "Специалист\nCompliance" as Compliance
+queue "RabbitMQ" as MQ
+participant "WalletClient" as WalletClient
+participant "Wallet Service" as Wallet
+participant "Notification Service" as Notification
+end box
+
+== Получение инвентаря и оценка ==
+
+Player -> FE: Открыть пополнение скином
+FE -> GW: GET /deposits/steam-inventory
+GW -> Controller: getSteamInventory(userId)
+Controller -> UseCase: loadSteamInventory(userId)
+UseCase -> Repository: findLinkedSteamAccount(userId)
+Repository --> UseCase: SteamAccount
+UseCase -> SteamAdapter: getInventory(steamId)
+
+loop Повтор при временной ошибке (не более 3 попыток)
+    SteamAdapter -> Steam: Запросить публичный инвентарь
+    Steam --> SteamAdapter: Инвентарь / ошибка
+end
+
+alt Steam API недоступен после 3 попыток
+    SteamAdapter --> UseCase: InventoryUnavailable
+    UseCase --> Controller: Ошибка получения инвентаря
+    Controller --> GW: 503 Service Unavailable
+    GW --> FE: Сообщение о временной недоступности
+    FE --> Player: Предложить повторить позже
+    destroy UseCase
+else Инвентарь получен
+    SteamAdapter --> UseCase: Список предметов
+    UseCase --> Controller: Доступные предметы
+    Controller --> GW: 200 OK + inventory
+    GW --> FE: Список предметов
+    FE --> Player: Показать инвентарь
+end
+
+Player -> FE: Выбрать скины для пополнения
+FE -> GW: POST /deposits/quote\n(item assetId[])
+GW -> Controller: calculateQuote(userId, itemIds)
+Controller -> UseCase: calculateQuote(userId, itemIds)
+UseCase -> Valuation: calculateDepositQuote(itemIds)
+Valuation -> MarketAdapter: getMarketPrices(itemIds)
+MarketAdapter -> Market: Запросить рыночные цены
+Market --> MarketAdapter: Рыночные цены
+MarketAdapter --> Valuation: Цены предметов
+Valuation -> Valuation: Рассчитать стоимость,\nкомиссию и netAmount
+Valuation --> UseCase: DepositQuote
+UseCase --> Controller: DepositQuote
+Controller --> GW: 200 OK + quote
+GW --> FE: Стоимость, комиссия,\nсумма к зачислению
+FE --> Player: Показать оценку
+
+alt Игрок отклоняет оценку
+    Player -> FE: Отказаться от пополнения
+    FE --> Player: Вернуться к выбору предметов
+else Игрок подтверждает оценку
+    Player -> FE: Подтвердить пополнение
+    FE -> GW: POST /deposits/confirm\n(quoteId, idempotencyKey)
+    GW -> Controller: confirmDeposit(userId, quoteId)
+    Controller -> UseCase: confirmDeposit(userId, quoteId)
+
+    == Создание заявки и проверка риска ==
+
+    UseCase -> Repository: create DepositTransaction\n(status = PENDING_RISK)
+    Repository --> UseCase: DepositTransaction
+    UseCase -> Risk: assessDeposit(userId, steamAccount,\nitemIds, transactionId)
+    Risk -> Risk: Проверить возраст аккаунта,\ntrade-hold, историю и риск-скоринг
+    Risk --> RiskClient: RiskAssessment
+RiskClient --> UseCase: RiskAssessment
+
+    alt Высокий риск — ручная проверка
+        UseCase -> Repository: updateStatus(MANUAL_REVIEW)
+        UseCase --> Controller: Заявка передана на проверку
+        Controller --> GW: 202 Accepted
+        GW --> FE: Статус MANUAL_REVIEW
+        FE --> Player: Уведомить о проверке
+
+        Risk -> Compliance: Создать задачу ручной проверки
+        Compliance -> Risk: Принять решение по заявке
+
+        alt Compliance одобряет заявку
+            Risk --> RiskClient: APPROVED
+        RiskClient --> UseCase: APPROVED
+        else Compliance отклоняет заявку
+            Risk --> RiskClient: REJECTED
+            RiskClient --> UseCase: REJECTED
+            UseCase -> Repository: updateStatus(REJECTED)
+            UseCase -> Outbox: publish DepositRejected
+            Outbox -> MQ: DepositRejected
+            MQ -> Notification: Уведомить об отказе
+            Notification --> Player: Уведомление об отказе
+        end
+    else Низкий риск — автоматическое продолжение
+        Risk --> RiskClient: APPROVED
+        RiskClient --> UseCase: APPROVED
+    end
+
+    opt Заявка одобрена
+        == Создание и подтверждение Trade Offer ==
+
+        UseCase -> Repository: updateStatus(AWAITING_TRADE)
+        UseCase -> TradeCoordinator: createInboundOffer(transaction,\nselectedItems)
+        TradeCoordinator -> SteamAdapter: createInboundTradeOffer(...)
+        SteamAdapter -> Steam: Создать входящий Trade Offer\nот Trade Bot игроку
+        Steam --> SteamAdapter: offerId
+        SteamAdapter --> TradeCoordinator: TradeOffer(offerId)
+        TradeCoordinator -> Repository: save TradeOffer\n(status = SENT, expiresAt = now + 15 min)
+        TradeCoordinator --> UseCase: TradeOffer отправлен
+        UseCase --> Controller: Заявка ожидает подтверждения
+        Controller --> GW: 202 Accepted
+        GW --> FE: offerId, expiresAt
+        FE --> Player: Показать предложение в Steam
+
+        alt Игрок принимает Trade Offer в течение 15 минут
+            Player -> Steam: Принять Trade Offer\n(подтвердить через Steam Guard)
+            Steam --> SteamAdapter: Статус предложения изменён
+            SteamAdapter -> TradeCoordinator: processOfferUpdate(offerId)
+            TradeCoordinator -> Steam: Проверить статус и полученные предметы
+            Steam --> TradeCoordinator: Offer Accepted + received items
+
+            TradeCoordinator -> TradeCoordinator: Сверить assetId,\nсостав и состояние предметов
+
+            alt Предметы получены и проверка пройдена
+                TradeCoordinator -> Repository: Сохранить InventoryItem\nи завершить TradeOffer
+                TradeCoordinator -> Repository: update DepositTransaction\n(status = COMPLETED)
+                TradeCoordinator -> Outbox: записать DepositCompleted\nв Transactional Outbox
+                Outbox -> MQ: Опубликовать DepositCompleted
+                MQ -> WalletClient: Обработать событие DepositCompleted
+                WalletClient -> Wallet: creditDeposit(transactionId,\nuserId, netAmount, idempotencyKey)
+                Wallet -> Wallet: Проверить идемпотентность\nи зачислить netAmount
+                Wallet --> WalletClient: Результат зачисления
+                WalletClient --> MQ: Результат зачисления
+
+                alt Средства успешно зачислены
+                    MQ -> Notification: DepositCredited
+                    Notification --> Player: Уведомление о пополнении
+                    FE <-- GW: Обновлённый баланс\n(при следующем запросе)
+                else Временная ошибка Wallet Service
+                    loop Повторная обработка события
+                        MQ -> WalletClient: Повторно обработать DepositCompleted
+                        WalletClient -> Wallet: Повторить creditDeposit\nс тем же transactionId
+                        Wallet --> WalletClient: Результат обработки
+                        WalletClient --> MQ: Результат обработки
+                    end
+                    Note over Wallet,MQ
+                      Идемпотентность не допускает
+                      повторного зачисления одной заявки.
+                    end note
+                end
+
+            else Несоответствие полученных предметов
+                TradeCoordinator -> Repository: update DepositTransaction\n(status = MANUAL_REVIEW)
+                TradeCoordinator -> Risk: Передать расхождение\nна проверку
+                Risk -> Compliance: Создать задачу расследования
+                Note over TradeCoordinator,Compliance
+                  Баланс не пополняется до завершения
+                  проверки расхождения.
+                end note
+            end
+
+        else Предложение не принято за 15 минут
+            TradeCoordinator -> SteamAdapter: cancelTradeOffer(offerId)
+            SteamAdapter -> Steam: Отменить Trade Offer
+            Steam --> SteamAdapter: Результат отмены
+            SteamAdapter --> TradeCoordinator: Offer Cancelled
+            TradeCoordinator -> Repository: update TradeOffer(status = EXPIRED)
+            TradeCoordinator -> Repository: update DepositTransaction\n(status = CANCELLED)
+            TradeCoordinator -> Outbox: publish DepositExpired
+            Outbox -> MQ: DepositExpired
+            MQ -> Notification: Уведомить об истечении срока
+            Notification --> Player: Заявка отменена\n(15 минут истекли)
+        end
+    end
+end
+
+@enduml
